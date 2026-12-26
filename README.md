@@ -51,3 +51,32 @@ Issues and pull requests are welcome! If you find AITutor helpful, consider star
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+
+## Local quickstart
+
+Copy the example environment file and replace the placeholder values with your own local values. Never commit a real `.env` file or a real API key.
+
+```bash
+cp .env.example .env
+```
+
+The names listed in [`.env.example`](.env.example) are `OPENROUTER_API_KEY`, `NEXT_PUBLIC_API_URL`, `NODE_ENV`, `DATABASE_URL` and `JWT_SECRET`. For local development, `NEXT_PUBLIC_API_URL` should point to the backend, for example `http://localhost:8000`. The database and JWT entries are marked in the example file for future use.
+
+Start the backend from the repository root:
+
+```bash
+cd backend
+pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+Then, in a second terminal, start the frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser. See the [backend README](backend/README.md) for backend endpoints and the [contributing guide](CONTRIBUTING.md) before opening a pull request.
